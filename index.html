@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Come stai? Scopri l'emozione che descrive meglio il tuo momento, esplora emozioni da tutto il mondo e salva le tue memorie.">
+  <meta name="theme-color" content="#F7F5F1">
+  <title>Come stai?</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="brand">Come stai?</h1>
+      <nav class="tabs" role="tablist" aria-label="Sezioni">
+        <button role="tab" data-tab="home" aria-selected="true">Come stai?</button>
+        <button role="tab" data-tab="emozioni" aria-selected="false">Emozioni</button>
+        <button role="tab" data-tab="memorie" aria-selected="false">Memorie</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section data-view="home" class="view">
+      <p class="intro">Rispondi con calma. Non ci sono risposte giuste: alla fine troverai l'emozione che descrive meglio il tuo momento.</p>
+      <form id="quiz" class="quiz" aria-label="Domande su come stai"></form>
+      <section id="result" class="result" hidden aria-live="polite"></section>
+    </section>
+
+    <section data-view="emozioni" class="view" hidden>
+      <p class="intro">Un catalogo di emozioni di base, tradizioni culturali di tutto il mondo e stati misti. Ogni colore segue il sistema degli assi caldo/freddo e piacevole/spiacevole.</p>
+      <div id="library"></div>
+    </section>
+
+    <section data-view="memorie" class="view" hidden>
+      <p class="intro">Le tue memorie, raggruppate per giorno. Puoi salvarne quante vuoi nello stesso giorno, ognuna con la sua ora e le sue note.</p>
+      <form id="memory-form" class="memory-form" aria-labelledby="memory-form-title">
+        <h2 id="memory-form-title">Nuova memoria</h2>
+        <label for="memory-emotion">Emozione</label>
+        <select id="memory-emotion"></select>
+        <label for="memory-intensity">Intensità: <span id="memory-intensity-val">3</span> / 5</label>
+        <input type="range" id="memory-intensity" min="1" max="5" value="3">
+        <label for="memory-note">Nota (facoltativa)</label>
+        <textarea id="memory-note" rows="3" placeholder="Cosa è successo, cosa senti..."></textarea>
+        <div class="actions">
+          <button type="submit" id="memory-submit" class="btn primary">Salva memoria</button>
+          <button type="button" id="memory-cancel" class="btn ghost" hidden>Annulla modifica</button>
+        </div>
+      </form>
+      <div id="memory-list" class="memory-list"></div>
+      <p class="muted small">Le memorie restano in questo browser. Non vengono inviate a nessuno.</p>
+    </section>
+  </main>
+
+  <dialog id="scheda" class="scheda" aria-labelledby="scheda-content">
+    <button id="scheda-close" class="close" aria-label="Chiudi">×</button>
+    <div id="scheda-content"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
